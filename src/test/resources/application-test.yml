@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:recipes;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+app:
+  viewer-password: test-viewer
+  editor-password: test-editor

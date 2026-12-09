@@ -1,0 +1,1 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Request error')}"></head><body><main><h1>Unable to complete request</h1><p th:text="${message ?: 'Please retry or return to the recipe library.'}"></p><a th:href="@{/recipes}">Back to recipes</a></main></body></html>

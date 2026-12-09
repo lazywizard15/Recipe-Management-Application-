@@ -1,0 +1,17 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Recipe Library')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1>Recipe library</h1>
+<form th:action="@{/recipes}" method="get" class="search">
+<label for="q">Search recipes</label><input id="q" name="q" th:value="${q}" maxlength="120" placeholder="Search by title"><button>Search</button>
+</form>
+<a class="button" sec:authorize="hasRole('EDITOR')" th:href="@{/recipes/new}">Add recipe</a>
+<p th:if="${recipes.empty}">No recipes found.</p>
+<ul class="cards"><li th:each="r : ${recipes.content}">
+<a th:href="@{/recipes/{id}(id=${r.id})}" th:text="${r.title}">Recipe</a><span th:text="| ${r.minutes} min|">Time</span>
+</li></ul>
+<nav><a th:if="${recipes.hasPrevious()}" th:href="@{/recipes(q=${q},page=${recipes.number - 1})}">Previous</a>
+<span th:text="|Page ${recipes.number + 1} of ${recipes.totalPages == 0 ? 1 : recipes.totalPages}|"></span>
+<a th:if="${recipes.hasNext()}" th:href="@{/recipes(q=${q},page=${recipes.number + 1})}">Next</a></nav>
+</main></body></html>

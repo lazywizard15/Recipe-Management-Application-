@@ -1,0 +1,13 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head(${recipe.title})}"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<a th:href="@{/recipes}">All recipes</a>
+<h1 th:text="${recipe.title}"></h1><p th:text="|${recipe.minutes} minutes|"></p>
+<h2>Ingredients</h2><p class="lines" th:text="${recipe.ingredients}"></p>
+<h2>Instructions</h2><p class="lines" th:text="${recipe.instructions}"></p>
+<div sec:authorize="hasRole('EDITOR')" class="actions">
+<a class="button" th:href="@{/recipes/{id}/edit(id=${recipe.id})}">Edit</a>
+<form method="post" th:action="@{/recipes/{id}/delete(id=${recipe.id})}"><button class="danger">Delete</button></form>
+</div>
+</main></body></html>

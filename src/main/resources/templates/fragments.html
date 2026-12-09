@@ -1,0 +1,12 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${title}">Recipe Library</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:fragment="nav">
+<a th:href="@{/recipes}">Recipe Library</a>
+<form th:action="@{/logout}" method="post"><button>Sign out</button></form>
+</header>
+</body></html>

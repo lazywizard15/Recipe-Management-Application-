@@ -1,0 +1,13 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Edit recipe')}"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1 th:text="${recipeId == null ? 'New recipe' : 'Edit recipe'}"></h1>
+<form class="editor" method="post" th:object="${form}" th:action="${recipeId == null} ? @{/recipes/new} : @{/recipes/{id}/edit(id=${recipeId})}">
+<input type="hidden" th:field="*{version}">
+<label>Title<input th:field="*{title}" required maxlength="120"></label><p class="error" th:errors="*{title}"></p>
+<label>Minutes<input type="number" min="1" max="1440" th:field="*{minutes}" required></label><p class="error" th:errors="*{minutes}"></p>
+<label>Ingredients<textarea th:field="*{ingredients}" rows="5" maxlength="4000" required></textarea></label><p class="error" th:errors="*{ingredients}"></p>
+<label>Instructions<textarea th:field="*{instructions}" rows="8" maxlength="8000" required></textarea></label><p class="error" th:errors="*{instructions}"></p>
+<button>Save recipe</button><a th:href="@{/recipes}">Cancel</a>
+</form></main></body></html>
